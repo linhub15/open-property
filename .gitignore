@@ -1,1 +1,4 @@
-_fresh
+node_modules/
+dist/
+.cloudflare/
+.vp/

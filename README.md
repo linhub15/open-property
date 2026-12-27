@@ -1,31 +1,39 @@
 # Open Property
 
-A simple tool to see a property assessment data. (Currently only supports
-Edmonton, Alberta)
+Look up Edmonton property assessments using the City of Edmonton’s public
+Socrata API. Open Property uses plain HTML, CSS, and JavaScript, with Chart.js
+for assessment history and Vite+ for development and builds.
 
-Built with [Fresh](https://fresh.deno.dev/) and [Deno](https://deno.land/)
+## Develop
 
+pnpm manages the pinned Node.js runtime from `package.json`.
+
+```sh
+pnpm install
+pnpm dev
 ```
-deno task dev
+
+## Build and deploy
+
+```sh
+pnpm build
+pnpm preview
 ```
 
-Public data comes from City of Edmonton's open data portal.
+The production build is in `dist/`. Cloudflare serves it as static assets with
+an SPA fallback so direct links to `/<account-number>` load the property view.
+The browser fetches assessment data directly from Edmonton Open Data.
 
-- `https://data.edmonton.ca/City-Administration/Property-Assessment-Data-Historical-/qi6a-xuwt`
-- `https://data.edmonton.ca/City-Administration/Property-Assessment-Data-Current-Calendar-Year-/q7d6-ambg`
+To test the packaged Worker and its routing locally, run:
 
-### Bugs & features
+```sh
+pnpm build:cloudflare
+pnpm exec vp preview --config vite.cloudflare.config.js
+```
 
-- make search feature differentiate suite # in the search bar
-- enable keyboard enter and arrow keys for searching
+Sign in to Cloudflare and deploy to `openproperty.ca` with the following commands.
 
-### Ideas
-
-- calculate tax rate on the property 
-  - https://www.edmonton.ca/residential_neighbourhoods/property-taxes?utm_source=virtualaddress&utm_campaign=taxrates#stack135584
-- show property type (residential ... etc)
-- check out Fresh Charts: https://deno.land/x/fresh_charts@0.2.1
-- add map if it adds value
-- add a logo + favicon
-- add recently viewed addresses
-
+```sh
+pnpm exec cf auth login
+pnpm deploy
+```

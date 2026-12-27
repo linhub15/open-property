@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Look up Edmonton property assessments and view their assessment history.">
+    <link rel="icon" href="/favicon.ico">
+    <title>Open Property | Edmonton</title>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LG7XQ7H5RG"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-LG7XQ7H5RG");
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">Open Property</a>
+      <span>by Hubert Lin</span>
+      <nav aria-label="Project links">
+        <a href="https://github.com/linhub15/open-property">GitHub</a>
+        <a href="https://data.edmonton.ca/City-Administration/Property-Assessment-Data-Historical-/qi6a-xuwt">Open Data</a>
+      </nav>
+    </header>
+    <main>
+      <section id="search" class="card" hidden>
+        <form id="address-search" role="search">
+          <label for="address">Enter an Edmonton address</label>
+          <input id="address" type="search" autocomplete="off" placeholder="Search by street address">
+        </form>
+        <ul id="results"></ul>
+      </section>
+      <a id="new-search" class="button" href="/" hidden>New search</a>
+      <p id="status" role="status"></p>
+      <section id="property" hidden>
+        <div class="card assessment">
+          <h1 id="property-address"></h1>
+          <p id="assessment-value"></p>
+          <p id="assessment-year"></p>
+        </div>
+        <div id="chart-panel" class="card" hidden>
+          <h2>Historical assessments</h2>
+          <canvas id="chart" role="img" aria-label="Historical property assessments"></canvas>
+        </div>
+      </section>
+      <noscript>Enable JavaScript to look up Edmonton property assessments.</noscript>
+    </main>
+  </body>
+</html>
